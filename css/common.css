@@ -1,0 +1,195 @@
+/* common.css — 전역 레이아웃, 타이포그래피, 유틸리티 */
+
+/* ── 기본 폰트 ── */
+body {
+  font-family: var(--font-kr);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ── SPA 앱 컨테이너 ── */
+#app {
+  position: relative;
+  width: 100%;
+  max-width: var(--app-width);
+  margin: 0 auto;
+  height: 100dvh;
+  height: 100vh; /* fallback */
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* ── 페이지 공통 ── */
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ── 유틸 ── */
+.hidden {
+  display: none !important;
+}
+
+/* ── 스크롤 영역 ── */
+.page-scroll {
+  padding: 0 var(--page-px) calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + var(--player-height) + 16px);
+}
+
+.page-scroll--no-nav {
+  padding-bottom: var(--space-xl);
+}
+
+/* 미니 플레이어 없는 화면 (마이페이지 등) */
+.page-scroll--no-player {
+  padding: 0 var(--page-px) calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 24px);
+}
+
+.bottom-safe-area {
+  height: 20px;
+}
+
+/* ── 페이지 헤더 ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--page-px);
+  height: var(--header-height);
+  background: var(--color-bg);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* GPU 레이어 강제로 서브픽셀 렌더링 갭 방지 */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: transform;
+  /* 헤더 하단 경계선으로 스크롤 시 콘텐츠 비침 방지 */
+  box-shadow: 0 1px 0 0 var(--color-bg), 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.page-title {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── 섹션 ── */
+.section {
+  margin-top: var(--space-lg);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.section-more {
+  font-size: 13px;
+  color: var(--color-subtext);
+}
+
+/* ── 가로 스크롤 행 ── */
+.scroll-row {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── 세로 카드 리스트 ── */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ── 페이지 전환 애니메이션 ── */
+.page-entering {
+  animation: pageEnter var(--dur-base) var(--ease) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 인트로 → 로그인 페이드아웃 */
+.page-exiting {
+  animation: pageExit 280ms var(--ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* ── 헤더 아이콘 버튼 묶음 (공통) ── */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── 링크 ── */
+.link-green {
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+/* ── 빈 상태 ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--page-px);
+  gap: var(--space-sm);
+  color: var(--color-subtext);
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 40px;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  line-height: 1.6;
+}

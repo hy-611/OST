@@ -1,0 +1,1415 @@
+/* pages.css — 화면별 고유 스타일 */
+
+/* ════════════════════════════════
+   인트로 (#intro)
+════════════════════════════════ */
+
+#page-intro {
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(29, 185, 84, 0.18) 0%, rgba(29, 185, 84, 0.06) 50%, transparent 75%);
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.intro-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: introLogoFadeIn 0.8s ease 0.3s both;
+}
+
+@keyframes introLogoFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.intro-logo {
+  font-family: var(--font-en);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.intro-tagline {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-subtext);
+  letter-spacing: 0.8px;
+}
+
+/* ════════════════════════════════
+   로그인 (#login)
+════════════════════════════════ */
+
+#page-login {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, rgba(29, 185, 84, 0.22) 0%, rgba(29, 185, 84, 0.08) 45%, transparent 68%),
+              var(--color-bg);
+}
+
+/* ── 상단 로고 영역 ── */
+.login-top {
+  padding: 52px var(--page-px) 0;
+  flex-shrink: 0;
+}
+
+.login-logo-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: introLogoFadeIn 0.6s ease 0.1s both;
+}
+
+.login-logo {
+  font-family: var(--font-en);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.login-logo-sub {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-subtext);
+  letter-spacing: 0.4px;
+}
+
+/* ── 중앙 LP 영역 ── */
+.login-hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+}
+
+/* LP 주변 글로우 + 숨쉬기 */
+.login-hero::before {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29, 185, 84, 0.28) 0%, rgba(29, 185, 84, 0.10) 45%, transparent 70%);
+  animation: lpGlowPulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes lpGlowPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.65; }
+  50%       { transform: scale(1.20); opacity: 1;    }
+}
+
+/* ── 슬로건 텍스트 ── */
+.login-slogan {
+  padding: var(--space-lg) var(--page-px) 0;
+  text-align: center;
+  flex-shrink: 0;
+  animation: introLogoFadeIn 0.6s ease 0.25s both;
+}
+
+.login-slogan-line {
+  font-family: var(--font-kr);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* ── 하단 버튼 ── */
+.login-footer {
+  padding: var(--space-lg) var(--page-px) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex-shrink: 0;
+  animation: introLogoFadeIn 0.6s ease 0.35s both;
+}
+
+.login-hint {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-subtext);
+}
+
+/* ── 페이지 도트 인디케이터 ── */
+.login-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.login-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.login-dot--active {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--color-primary);
+}
+
+/* ════════════════════════════════
+   인증 공통 (#login-social, #login-email)
+════════════════════════════════ */
+
+/* 데코 원형이 페이지 밖으로 나가지 않도록 클리핑 */
+#page-login-social,
+#page-login-email {
+  overflow: hidden;
+}
+
+/* ── 배경 데코 원형 ── */
+.auth-deco {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 오른쪽 상단 — 큰 원 */
+.auth-deco--tr {
+  top: -90px;
+  right: -90px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(
+    circle at center,
+    rgba(29, 185, 84, 0.22) 0%,
+    rgba(29, 185, 84, 0.08) 45%,
+    transparent 70%
+  );
+}
+
+/* 왼쪽 하단 — 작은 원 */
+.auth-deco--bl {
+  bottom: -55px;
+  left: -55px;
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(
+    circle at center,
+    rgba(29, 185, 84, 0.16) 0%,
+    rgba(29, 185, 84, 0.05) 45%,
+    transparent 70%
+  );
+}
+
+.auth-container {
+  padding: 0 var(--page-px) var(--page-px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+}
+
+.ost-logo-wrap {
+  padding: var(--space-lg) 0 var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.ost-logo {
+  font-family: var(--font-en);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+}
+
+.ost-tagline {
+  font-size: 14px;
+  color: var(--color-subtext);
+}
+
+.social-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ── 간편로그인 전용: 로고·버튼을 위쪽으로 정렬 ── */
+#page-login-social .ost-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+
+#page-login-social .auth-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--space-lg);
+  margin-top: 0;
+}
+
+/* ── 이메일 로그인 탭 ── */
+
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-lg);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: var(--space-sm) 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-subtext);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease);
+}
+
+.auth-tab.active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-primary);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ── 인증 하단 링크 푸터 ── */
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) 0;
+  margin-top: var(--space-xs);
+}
+
+.auth-footer-link {
+  font-family: var(--font-kr);
+  font-size: 13px;
+  color: var(--color-subtext);
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+  padding: 2px 0;
+}
+
+.auth-footer-link:active {
+  color: var(--color-text);
+}
+
+.auth-footer-sep {
+  font-size: 11px;
+  color: var(--color-border);
+  line-height: 1;
+}
+
+/* ── 또는 간편 로그인 구분선 ── */
+.auth-or-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.auth-or-divider::before,
+.auth-or-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.auth-or-text {
+  font-size: 12px;
+  color: var(--color-subtext);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── 간편 로그인 버튼 쌍 (이메일 로그인 화면 하단) ── */
+.social-btn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+}
+
+/* ════════════════════════════════
+   메인 화면 공통 그라데이션 배경
+════════════════════════════════ */
+
+#page-home,
+#page-timeline,
+#page-mypage,
+#page-studio,
+#page-wrapped {
+  background: linear-gradient(
+    158deg,
+    rgba(29, 185, 84, 0.13) 0%,
+    rgba(29, 185, 84, 0.05) 22%,
+    var(--color-bg) 42%
+  );
+}
+
+/* 헤더 — frosted glass(거울) 효과: 배경 콘텐츠가 흐릿하게 비침 */
+#page-home .page-header,
+#page-timeline .page-header,
+#page-mypage .page-header,
+#page-wrapped .page-header {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 1px 0 rgba(29, 185, 84, 0.07);
+}
+
+#page-studio .studio-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(29, 185, 84, 0.10);
+}
+
+/* ════════════════════════════════
+   홈 (#home)
+════════════════════════════════ */
+
+/* ── 배경 장식 원형 (우측 상단 blur glow) ── */
+.home-bg-deco {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(29,185,84,0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── 홈/타임라인 로고 ── */
+.home-logo {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  letter-spacing: -0.3px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ── 인트로 텍스트 ── */
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.home-intro-title {
+  font-family: var(--font-kr);
+  font-size: 24px;
+  font-weight: 700;
+  color: #1A1C1D;
+  line-height: 1.3;
+}
+
+.home-intro-sub {
+  font-family: var(--font-kr);
+  font-size: 14px;
+  font-weight: 400;
+  color: #3D4A3D;
+  line-height: 1.5;
+}
+
+/* ── 메인 앨범 카드 ── */
+.home-album-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+  background: #1a1a1a;
+}
+
+.album-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #2a2a2a 0%, #141414 50%, #0a0a0a 100%);
+}
+
+.album-art-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/images/Forest.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.85;
+}
+
+.album-top-bar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.album-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: #1DB954;
+  color: #fff;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 9999px;
+  letter-spacing: 0.2px;
+}
+
+.album-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.album-info-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.20) 60%, transparent 100%);
+}
+
+.album-title {
+  font-family: var(--font-kr);
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.album-track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.album-note-icon {
+  flex-shrink: 0;
+}
+
+.album-track-name {
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 100;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ── 섹션 스타일 변형 ── */
+.home-section-title {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 600;
+  color: #1A1C1D;
+}
+
+.section-more--green {
+  font-size: 12px;
+  font-weight: 700;
+  color: #006E2D;
+}
+
+/* ── 플리어리 카드 목록 ── */
+.playlist-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playlist-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #F2F5F1;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.playlist-card:active {
+  transform: scale(0.99);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.playlist-card-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  overflow: hidden;
+}
+
+.playlist-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.playlist-card-year {
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 700;
+  color: #006E2D;
+  line-height: 1.4;
+}
+
+.playlist-card-year--past {
+  color: #5F5E5E;
+}
+
+.playlist-card-title {
+  font-family: var(--font-kr);
+  font-size: 20px;
+  font-weight: 800;
+  color: #1A1C1D;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-card-desc {
+  font-family: var(--font-kr);
+  font-size: 12px;
+  color: #3D4A3D;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-card-arrow {
+  flex-shrink: 0;
+  color: #6D7B6C;
+}
+
+/* ════════════════════════════════
+   타임라인 (#timeline)
+════════════════════════════════ */
+
+/* ── 타이틀 섹션 ── */
+.tl-title-section {
+  padding: 18px var(--page-px) var(--space-sm);
+}
+
+.tl-page-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+  margin-bottom: 4px;
+}
+
+.tl-page-sub {
+  font-size: 13px;
+  color: var(--color-subtext);
+}
+
+/* ── 연도 칩 행 ── */
+.tl-year-row {
+  padding: 0 var(--page-px) var(--space-xs);
+}
+
+.year-chips {
+  padding-bottom: 0;
+}
+
+/* ── 세로 타임라인 목록 ── */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-xs) 0 var(--space-sm);
+  position: relative;
+}
+
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 1.5px;
+  background: rgba(29, 185, 84, 0.35);
+  border-radius: 1px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+/* 기본 dot */
+.timeline-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* active dot — 속이 채워짐 */
+.timeline-dot--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.25);
+  width: 11px;
+  height: 11px;
+}
+
+/* ── 타임라인 카드 ── */
+.tl-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--color-surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.tl-card:active {
+  transform: scale(0.98);
+}
+
+.tl-card--active {
+  background: var(--color-primary);
+  box-shadow: 0 8px 24px rgba(29, 185, 84, 0.40);
+}
+
+/* ── 썸네일 ── */
+.tl-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tl-thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.tl-card--active .tl-thumb--empty {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── 카드 텍스트 ── */
+.tl-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tl-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-card--active .tl-card-title {
+  color: #fff;
+}
+
+.tl-card-date {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: 0.2px;
+}
+
+.tl-card--active .tl-card-date {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tl-card-label {
+  font-size: 11px;
+  color: var(--color-subtext);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-card--active .tl-card-label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── 재생 버튼 (active 카드 전용) ── */
+.tl-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.tl-play-btn:active {
+  transform: scale(0.92);
+}
+
+/* ── 타임라인 추가 버튼 ── */
+.tl-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: var(--space-md) 0;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: -0.1px;
+}
+
+/* ════════════════════════════════
+   스튜디오 (#studio)
+════════════════════════════════ */
+
+.studio-header {
+  display: flex;
+  align-items: center;
+  padding: var(--space-sm) var(--page-px);
+  height: var(--header-height);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.studio-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.studio-header-spacer {
+  width: 40px;
+}
+
+.studio-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+}
+
+/* ── 태그 섹션 ── */
+.studio-tag-section {
+  /* studio-form gap으로 spacing 처리 */
+}
+
+.studio-tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-sm);
+}
+
+.studio-tag-chip {
+  height: 34px;
+}
+
+.studio-tag-chip.active {
+  background: var(--color-primary-glow);
+  color: var(--color-primary-text);
+  border-color: var(--color-primary);
+  font-weight: 700;
+}
+
+.studio-tag-add {
+  height: 34px;
+  min-width: 40px;
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-subtext);
+}
+
+/* ════════════════════════════════
+   마이페이지 (#mypage)
+════════════════════════════════ */
+
+/* ── 타이틀 폰트 (한글 적용) ── */
+.mypage-title {
+  font-family: var(--font-kr);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ── 프로필 영역 (중앙 정렬) ── */
+.mypage-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg) 0 var(--space-md);
+  gap: 6px;
+}
+
+.mypage-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: var(--space-sm);
+}
+
+.mypage-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--color-primary-glow);
+  border: 3px solid rgba(29, 185, 84, 0.20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mypage-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mypage-avatar-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  line-height: 1;
+}
+
+.mypage-name {
+  font-family: var(--font-kr);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.mypage-handle {
+  font-family: var(--font-kr);
+  font-size: 13px;
+  color: var(--color-subtext);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── 기록 현황 카드 ── */
+.record-status-card {
+  margin-top: var(--space-sm);
+}
+
+.record-status-title {
+  font-family: var(--font-kr);
+  font-size: 13px;
+  color: var(--color-subtext);
+  margin-bottom: var(--space-sm);
+}
+
+.record-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.record-progress-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.record-progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--color-primary);
+  transition: width 0.6s ease;
+}
+
+.record-progress-pct {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: right;
+}
+
+.record-stats-row {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.record-stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.record-stat-value {
+  font-family: var(--font-en);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.record-stat-label {
+  font-family: var(--font-kr);
+  font-size: 11px;
+  color: var(--color-subtext);
+  font-weight: 500;
+}
+
+.record-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+/* ── 최근 기록 리스트 ── */
+.mypage-recent-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-xs);
+}
+
+.mypage-recent-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.mypage-recent-item:last-child {
+  border-bottom: none;
+}
+
+.mypage-recent-item:active {
+  opacity: 0.65;
+}
+
+.mypage-recent-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--color-border);
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.mypage-recent-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mypage-recent-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mypage-recent-title {
+  font-family: var(--font-kr);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mypage-recent-date {
+  font-family: var(--font-en);
+  font-size: 12px;
+  color: var(--color-subtext);
+}
+
+/* ════════════════════════════════
+   공유 & 내기록 (#wrapped)
+════════════════════════════════ */
+
+/* ── 헤더 아바타 ── */
+.wrapped-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-primary-glow);
+  border: 2px solid rgba(29, 185, 84, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── 메인 그린 카드 ── */
+.wrapped-main-card {
+  border-radius: 22px;
+  background: linear-gradient(145deg, #3DD46A 0%, #1DB954 28%, #0D7A35 65%, #004118 100%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wrapped-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wrapped-card-year {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.2px;
+}
+
+/* ── 3열 통계 행 ── */
+.wrapped-stats-row {
+  display: flex;
+  align-items: center;
+}
+
+.wrapped-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.wrapped-stat-label {
+  font-family: var(--font-kr);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.wrapped-stat-value {
+  font-family: var(--font-en);
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.wrapped-stat-unit {
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wrapped-stat-divider {
+  width: 1px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+/* ── 카드 내 공유 버튼 ── */
+.btn-share-white {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--color-primary-text);
+  font-family: var(--font-kr);
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+  letter-spacing: -0.2px;
+}
+
+.btn-share-white:active {
+  opacity: 0.82;
+  transform: scale(0.98);
+}
+
+/* ── 감정 리스트 ── */
+.wrapped-emotion-list {
+  margin-top: var(--space-sm);
+}
+
+.wrapped-emotion-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wrapped-emotion-item:last-child {
+  border-bottom: none;
+}
+
+.wrapped-emotion-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.wrapped-emotion-icon .fa-heart {
+  font-size: 18px;
+}
+
+/* 감정별 하트 색상 — 원하는 색으로 수정하세요 */
+.emotion-heart--happiness  { color: #4CAF50; }
+.emotion-heart--excitement { color: #5B9BD5; }
+.emotion-heart--calm       { color: #9B8EC4; }
+.emotion-heart--courage    { color: #F5C842; }
+.emotion-heart--sadness    { color: #F4845F; }
+
+.wrapped-emotion-name {
+  flex: 1;
+  font-family: var(--font-kr);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.wrapped-emotion-pct {
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-subtext);
+}
+
+/* ── 월별 막대 차트 ── */
+.monthly-chart {
+  margin-top: var(--space-md);
+}
+
+.monthly-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.monthly-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.monthly-bar-area {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.monthly-best-badge {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(29, 185, 84, 0.13);
+  color: var(--color-primary-text);
+  font-family: var(--font-kr);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.monthly-bar-fill {
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  background: rgba(29, 185, 84, 0.30);
+  transition: height 0.6s ease;
+}
+
+.monthly-bar-fill--best {
+  background: var(--color-primary);
+}
+
+.monthly-bar-label {
+  font-family: var(--font-kr);
+  font-size: 11px;
+  color: var(--color-subtext);
+  text-align: center;
+}
